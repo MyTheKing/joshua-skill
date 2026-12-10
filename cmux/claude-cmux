@@ -1,4 +1,0 @@
-#!/bin/sh
-set -eu
-bundle=$(CDPATH= cd "$(dirname "$0")" && pwd -P)
-exec python3 "$bundle/manager.py" run claude "$@"

@@ -1,0 +1,7 @@
+interface:
+  display_name: "实现与验收循环"
+  short_description: "先整批实现，再统一审查、批量修复和最终复审"
+  default_prompt: "使用 $implementation-verification-loop 分析需求并建立清单，整批完成实现后统一审查、批量修复并最终复审。"
+
+policy:
+  allow_implicit_invocation: true

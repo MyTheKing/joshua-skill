@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "team_codex_desktop": {
+      "type": "stdio",
+      "command": "{node}",
+      "args": ["{desktop_bundle}/gemini-to-codex/server.mjs"],
+      "env": {
+        "CODEX_HOME": "{codex_home}"
+      }
+    },
+    "team_gemini_desktop": {
+      "type": "stdio",
+      "command": "{python}",
+      "args": ["-B", "{desktop_bundle}/codex-to-gemini/server.py"]
+    }
+  }
+}

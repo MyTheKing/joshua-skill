@@ -1,0 +1,157 @@
+// Graphviz: dot -Knop2 -Tpng -Gdpi=144 docs/dual-lead-flow.dot -o docs/dual-lead-flow.png
+digraph Collaboration {
+  graph [bgcolor=white, pad=.24, splines=line, outputorder=edgesfirst];
+  node [shape=box, style="rounded,filled", fixedsize=true, width=3.65, height=.8,
+        fontname="Hiragino Sans GB", fontsize=16, fontcolor="#223245",
+        fillcolor="#f7f9fc", color="#c2cbd6", penwidth=1.2];
+  edge [color="#77899d", penwidth=1.25, arrowsize=.72];
+
+  node [shape=plaintext, style="", width=4.8, height=.35];
+  title [pos="675,1352!", width=14, height=.56, fontsize=27,
+         label=<<B>Codex · Gemini · Claude 三端整体协作</B>>];
+  subtitle [pos="675,1312!", width=17, fontsize=14, fontcolor="#536579",
+            label="任一端均可主控 · 能自行完成并验收就自己做 · 按需协作、补位和独立复核"];
+
+  user_lane [pos="135,1260!", width=2.9, fontsize=19, label=<<B>用户</B>>];
+  lead_lane [pos="526,1265!", fontsize=19, label=<<B>本轮主控</B>>];
+  peer_lane [pos="1067,1265!", fontsize=19, label=<<B>协作者／独立复核方</B>>];
+  lead_role [pos="526,1236!", width=6.5, fontsize=13, fontcolor="#536579",
+             label="Codex / Gemini / Claude · 直接收到用户目标的一端主控"];
+  peer_role [pos="1067,1236!", width=6.5, fontsize=13, fontcolor="#536579",
+             label="按专长承接独立任务 · 可多端多会话并行"];
+
+  node [shape=box, style="rounded,filled", height=.8];
+  request [pos="135,1154!", width=2.50, fillcolor="#eaf3ff", color="#5980ae", label="提出目标"];
+  intake [pos="492,1154!", width=4.35,
+          label=<查现状、核对入口与型号<BR/><FONT POINT-SIZE="12" COLOR="#536579">明确影响、依赖、授权边界与验收条件</FONT>>];
+
+  confirm [pos="135,1046!", width=2.50, fillcolor="#fff5e1", color="#ba8940",
+           label=<确认取舍或授权<BR/><FONT POINT-SIZE="12" COLOR="#806221">仅暂停依赖步骤</FONT>>];
+  permission [pos="492,1046!", shape=diamond, width=2.95, height=.80, style=filled,
+              fillcolor="#fff5e1", color="#ba8940", label="授权与范围明确？"];
+
+  capability [pos="492,926!", width=4.75, height=.84, fillcolor="#eef4ff", color="#5980ae",
+              label=<核对本端能力与工作区启用入口<BR/><FONT POINT-SIZE="11.5" COLOR="#426084">先判断本端能否完成并验收，按需核对他端能力与授权</FONT>>];
+
+  split [pos="492,812!", shape=diamond, width=4.55, height=.98, style=filled,
+         fillcolor="#fff5e1", color="#ba8940", fontsize=15,
+         label=<本端受限或协作有明显收益？<BR/><FONT POINT-SIZE="10.5" COLOR="#806221">工具权限受限／有明确分工收益</FONT>>];
+
+  fallback_check [pos="692,706!", shape=diamond, width=3.10, height=.86, style=filled,
+                  fillcolor="#fff5e1", color="#ba8940", fontsize=14, label="他端／入口可安全协助？"];
+
+  handoff [pos="1067,706!", width=5.15, height=.80, fillcolor="#eaf3ff", color="#5980ae",
+           label=<按项目与原授权多会话并行派单<BR/><FONT POINT-SIZE="12" COLOR="#426084">写清范围与验收、记任务 ID（送达不明先查回执）</FONT>>];
+
+  blocked [pos="692,588!", width=2.84, height=.84, fillcolor="#fff5e1", color="#ba8940",
+           label=<报告阻塞与最小接手步骤<BR/><FONT POINT-SIZE="12" COLOR="#806221">标「待完成」保留交接；不越权</FONT>>];
+
+  peer_a [pos="942,588!", width=2.85, fillcolor="#eaf3ff", color="#5980ae",
+          label=<协作者会话 A<BR/><FONT POINT-SIZE="12" COLOR="#426084">如设计／前端／文案或拟案</FONT>>];
+  peer_b [pos="1192,588!", width=2.85, fillcolor="#eaf3ff", color="#5980ae",
+          label=<协作者会话 B<BR/><FONT POINT-SIZE="12" COLOR="#426084">如后端／测试／复核（并行）</FONT>>];
+
+  integrate [pos="492,472!", width=4.35, height=.84,
+             label=<主控协调集成与实测<BR/><FONT POINT-SIZE="12" COLOR="#536579">有派单则按 ID 收回执，审差异并从真实入口验收</FONT>>];
+  peer_sub [pos="1067,472!", width=6.30, height=.84,
+            label=<各接单方独立判断并执行<BR/><FONT POINT-SIZE="12" COLOR="#536579">按授权可继续派独立子任务，层层验收后向上游回报</FONT>>];
+
+  review_gate [pos="492,356!", shape=diamond, width=4.35, height=.90, style=filled,
+               fillcolor="#fff5e1", color="#ba8940", fontsize=15,
+               label=<需要独立复核？<BR/><FONT POINT-SIZE="10.5" COLOR="#806221">明确要求或风险明显</FONT>>];
+  peer_review [pos="1067,356!", width=5.20, height=.82, fillcolor="#eaf3ff", color="#5980ae",
+               label=<另一会话独立复核<BR/><FONT POINT-SIZE="12" COLOR="#426084">核对自己未参与改动的产物与验证证据</FONT>>];
+
+  delivery [pos="135,240!", width=2.50, fillcolor="#e8f7ee", color="#509171",
+            label=<收到最终交付<BR/><FONT POINT-SIZE="12" COLOR="#35654f">结果、实测证据与限制</FONT>>];
+  quality [pos="492,240!", shape=diamond, width=2.75, height=.80, style=filled,
+           fillcolor="#fff5e1", color="#ba8940", fontsize=14, label="验收与必要复核通过？"];
+  fix [pos="710,240!", width=2.15, height=.74, fillcolor="#fff0ed", color="#c47b6f",
+       label=<批量修复并复验<BR/><FONT POINT-SIZE="11" COLOR="#82473f">重跑实测及必要复核</FONT>>];
+
+  legend [pos="675,42!", width=17.8, height=2.48, fontsize=12,
+          fillcolor="#f8fafc", color="#d5dde7", fontcolor="#334457",
+          label=<
+            <TABLE BORDER="0" CELLBORDER="0" CELLSPACING="4" CELLPADDING="2">
+              <TR><TD ALIGN="LEFT"><B>三端分工与补位</B>：Codex 后端／测试／复核（交互找 Gemini）· Gemini 设计／前端／文案（后端找 Codex）· Claude 比较／协调／集成（交互找 Gemini，技术实证找 Codex）</TD></TR>
+              <TR><TD ALIGN="LEFT"><B>能力判断依据</B>：以团队评估、已验证产物或小样判断适配度，另行核对本轮工具／权限／配额等执行条件。用户指定优先，由主控整合验收</TD></TR>
+              <TR><TD ALIGN="LEFT"><B>入口边界</B>：cmux 与 macOS Terminal.app 支持三端 CLI 协作；桌面桥按所选入口启用，Claude CLI 可派 Codex 或 Antigravity 桌面</TD></TR>
+              <TR><TD ALIGN="LEFT"><B>Computer Use</B>：仅以 Codex 桌面实际加载工具为准，CLI 不继承；复用系统已登录浏览器／客户端，严禁退回 Antigravity 隔离登录；NO_SERVICE 仅表通道状态；Claude 桌面入口另行核验</TD></TR>
+              <TR><TD ALIGN="LEFT"><B>保底与阻塞</B>：受限时先查他端／已授权入口，不绕过审批、不静默换模、不越权；未送达留交接，送达未确认先查回执不重发；复核受阻标「待完成」严禁标「已验收」</TD></TR>
+            </TABLE>
+          >];
+
+  node [shape=plaintext, style="", height=.19, width=2.4, fontsize=12, fontcolor="#4c6077"];
+  tag_entry [pos="286,1174!", label="交给任一端"];
+  tag_confirm [pos="302,1066!", width=2.7, label="否 · 需要用户确认"];
+  tag_continue [pos="306,1009!", label="确认后继续"];
+  tag_scope_yes [pos="514,992!", width=.4, label="是"];
+  tag_split_yes [pos="734,830!", width=2.4, label="是 · 查他端／入口"];
+  tag_split_no [pos="390,686!", width=2.4, label="否 · 本端执行"];
+  tag_can_assist [pos="844,726!", width=1.4, fontcolor="#426084", label="另端可协助"];
+  tag_no_entry [pos="746,646!", width=1.4, fontcolor="#806221", label="无入口阻塞"];
+  tag_indep [pos="542,606!", width=1.4, fontsize=11.5, fontcolor="#806221", label="独立工作继续"];
+  tag_receipt [pos="748,492!", width=1.8, label="收齐回执与证据"];
+  tag_review_send [pos="768,376!", width=1.6, label="是 · 派复核"];
+  tag_review_skip [pos="407,301!", width=2.2, label="否 · 直接核对验收"];
+  tag_review_return [pos="825,313!", width=1.6, label="复核意见"];
+  tag_pass [pos="312,256!", width=2.1, label="通过 · 主控交付"];
+  tag_fix [pos="611,256!", width=.75, label="需修正"];
+  tag_retry [pos="600,194!", width=1.15, label="更新证据"];
+
+  node [shape=point, width=0, height=0, label="", style=invis];
+  h_left [pos="28,1212!"]; h_right [pos="1322,1212!"];
+  u_top [pos="240,1288!"]; u_bottom [pos="240,152!"];
+  r_top [pos="812,1288!"]; r_bottom [pos="812,152!"];
+  footer_left [pos="28,148!"]; footer_right [pos="1322,148!"];
+  confirm_down [pos="135,990!"]; scope_join [pos="492,990!"];
+  split_turn [pos="692,812!"];
+  h_fork [pos="1067,646!"]; h_left_a [pos="942,646!"]; h_right_b [pos="1192,646!"];
+  blocked_join [pos="492,588!"];
+  pa_s [pos="942,530!"]; pb_join [pos="1067,530!"]; pb_s [pos="1192,530!"];
+  review_down [pos="1067,298!"]; review_left [pos="492,298!"];
+  retry_right [pos="710,176!"]; retry_left [pos="492,176!"];
+
+  h_left -> h_right [arrowhead=none, color="#d5dde7"];
+  u_top -> u_bottom [arrowhead=none, color="#e0e6ee"];
+  r_top -> r_bottom [arrowhead=none, color="#e0e6ee"];
+  footer_left -> footer_right [arrowhead=none, color="#d5dde7"];
+
+  request:e -> intake:w;
+  intake:s -> permission:n;
+  permission:w -> confirm:e [style=dashed, color="#ba8940"];
+  confirm:s -> confirm_down -> scope_join [arrowhead=none, style=dashed, color="#ba8940"];
+  permission:s -> scope_join [arrowhead=none];
+  scope_join -> capability:n;
+  capability:s -> split:n;
+  split:s -> blocked_join [arrowhead=none];
+  blocked_join -> integrate:n;
+  split:e -> split_turn [arrowhead=none];
+  split_turn -> fallback_check:n;
+
+  fallback_check:e -> handoff:w [style=dashed, color="#5980ae"];
+  fallback_check:s -> blocked:n [style=dashed, color="#ba8940"];
+  blocked:w -> blocked_join [style=dashed, color="#ba8940"];
+
+  handoff:s -> h_fork [arrowhead=none, style=dashed, color="#5980ae"];
+  h_fork -> h_left_a [arrowhead=none, style=dashed, color="#5980ae"];
+  h_fork -> h_right_b [arrowhead=none, style=dashed, color="#5980ae"];
+  h_left_a -> peer_a:n [style=dashed, color="#5980ae"];
+  h_right_b -> peer_b:n [style=dashed, color="#5980ae"];
+
+  peer_a:s -> pa_s -> pb_join [arrowhead=none];
+  peer_b:s -> pb_s -> pb_join [arrowhead=none];
+  pb_join -> peer_sub:n;
+  peer_sub:w -> integrate:e [style=dashed, color="#5980ae"];
+
+  integrate:s -> review_gate:n;
+  review_gate:e -> peer_review:w [style=dashed, color="#5980ae"];
+  review_gate:s -> review_left [arrowhead=none];
+  peer_review:s -> review_down -> review_left [arrowhead=none, style=dashed, color="#5980ae"];
+  review_left -> quality:n;
+
+  quality:w -> delivery:e [color="#509171"];
+  quality:e -> fix:w [color="#b3695e"];
+  fix:s -> retry_right -> retry_left [arrowhead=none, style=dashed, color="#b3695e"];
+  retry_left -> quality:s [style=dashed, color="#b3695e"];
+}

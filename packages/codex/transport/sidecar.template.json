@@ -1,0 +1,10 @@
+{
+  "display_name": "Codex Conversation Bridge",
+  "description": "Explicit local read and write requests for Antigravity conversations.",
+  "command": "${PYTHON}",
+  "args": [
+    "${BRIDGE}",
+    "serve"
+  ],
+  "restart_policy": "always"
+}

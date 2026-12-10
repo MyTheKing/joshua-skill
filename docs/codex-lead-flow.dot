@@ -1,0 +1,99 @@
+// Graphviz: dot -Knop2 -Tsvg codex-lead-flow.dot
+digraph CodexLead {
+  graph [bgcolor=white, pad=.24, splines=line, outputorder=edgesfirst];
+  node [shape=box, style="rounded,filled", fixedsize=true, width=3.65, height=.8,
+        fontname="Hiragino Sans GB", fontsize=16, fontcolor="#223245",
+        fillcolor="#f7f9fc", color="#c2cbd6", penwidth=1.2];
+  edge [color="#77899d", penwidth=1.25, arrowsize=.72];
+
+  node [shape=plaintext, style="", width=4.8, height=.35];
+  title [pos="596,1048!", width=12, height=.56, fontsize=29, label=<<B>Codex 主控流程</B>>];
+  subtitle [pos="596,1009!", width=12, fontsize=14, fontcolor="#536579",
+            label="用户把任务交给 Codex，Codex 负责分工、审查与最终验收。"];
+  user_lane [pos="144,961!", width=2.9, fontsize=19, label=<<B>用户</B>>];
+  lead_lane [pos="547,966!", fontsize=19, label=<<B>Codex（主控）</B>>];
+  peer_lane [pos="1004,966!", fontsize=19, label=<<B>协作者与复核方</B>>];
+  lead_role [pos="547,938!", fontsize=13, fontcolor="#536579", label="独立分析、技术实现与整体验收"];
+  peer_role [pos="1004,938!", fontsize=13, fontcolor="#536579", label="Gemini 负责界面、交互或文案"];
+
+  node [shape=box, style="rounded,filled", height=.8];
+  request [pos="144,862!", width=2.65, fillcolor="#eaf3ff", color="#5980ae", label="把任务交给 Codex"];
+  intake [pos="547,862!", width=4.25, label=<读项目规则与代码<BR/><FONT POINT-SIZE="12" COLOR="#536579">独立确认目标、授权与验收条件</FONT>>];
+  permission [pos="547,754!", shape=diamond, width=2.75, height=.78, style=filled,
+              fillcolor="#fff5e1", color="#ba8940", label="授权和范围明确？"];
+  confirm [pos="144,754!", width=2.65, fillcolor="#fff5e1", color="#ba8940",
+           label=<确认取舍或授权<BR/><FONT POINT-SIZE="12" COLOR="#806221">仅暂停依赖步骤</FONT>>];
+  split [pos="547,622!", shape=diamond, width=3.1, height=.78, style=filled,
+         fillcolor="#fff5e1", color="#ba8940", label="有可独立子任务？"];
+  handoff [pos="733,514!", width=2.2, fillcolor="#eaf3ff", color="#5980ae",
+           label=<派实施或拟案<BR/><FONT POINT-SIZE="12" COLOR="#426084">项目、权限、验收</FONT>>];
+  receive [pos="1004,514!", width=3.9,
+           label=<Gemini 独立接单<BR/><FONT POINT-SIZE="12" COLOR="#536579">设计界面与交互，按派单交付</FONT>>];
+  recursive [pos="1004,412!", width=3.9, height=.86,
+             label=<可再派 Codex 子任务<BR/><FONT POINT-SIZE="12" COLOR="#536579">验收后交回变更与实测证据</FONT>>];
+  integrate [pos="547,412!", width=3.8, height=.86,
+             label=<Codex 实施、整合并实测<BR/><FONT POINT-SIZE="12" COLOR="#536579">审差异并在实际入口跑通</FONT>>];
+  review [pos="547,306!", width=3.8, height=.82, fillcolor="#eaf3ff", color="#5980ae",
+          label=<安排另一会话复核<BR/><FONT POINT-SIZE="12" COLOR="#426084">提供需求、实际改动与实测证据</FONT>>];
+  peer_review [pos="1004,306!", width=3.9, height=.82, fillcolor="#eaf3ff", color="#5980ae",
+               label=<另一会话独立复核<BR/><FONT POINT-SIZE="12" COLOR="#426084">核对自己未参与的改动</FONT>>];
+  quality [pos="547,187!", shape=diamond, width=2.55, height=.78, style=filled,
+           fillcolor="#fff5e1", color="#ba8940", label="整体验收合格？"];
+  fix [pos="733,187!", width=1.95, height=.68, fillcolor="#fff0ed", color="#c47b6f",
+       label="修复并复验"];
+  delivery [pos="144,187!", width=2.65, fillcolor="#e8f7ee", color="#509171",
+            label=<收到最终交付<BR/><FONT POINT-SIZE="12" COLOR="#35654f">结果、证据与剩余限制</FONT>>];
+
+  node [shape=plaintext, style="", height=.19, width=2.3, fontsize=12, fontcolor="#4c6077"];
+  tag_entry [pos="324,882!", label="明确目标"];
+  tag_confirm [pos="327,773!", width=2.7, label="否 · 需要用户确认"];
+  tag_continue [pos="330,717!", label="确认后继续"];
+  tag_scope_yes [pos="570,700!", width=.4, label="是"];
+  tag_split_yes [pos="744,642!", width=1.45, label="是 · 划定分工"];
+  tag_split_no [pos="467,529!", width=1.8, label="否 · 主控实施"];
+  tag_send [pos="834,534!", width=.7, label="派单"];
+  tag_receipt [pos="769,431!", label="回执与证据"];
+  tag_review_return [pos="817,250!", width=1.68, label="复核意见"];
+  tag_pass [pos="350,206!", label="合格 · 主控交付"];
+  tag_fix [pos="644,208!", width=.75, label="需修正"];
+  tag_retry [pos="951,150!", width=2.0, label="修复并复验后再复核"];
+  foot [pos="596,50!", width=12, height=.3, fontsize=13,
+        label="复核受阻时标记待完成，恢复后继续。全部核验通过后再交付。"];
+
+  node [shape=point, width=0, height=0, label="", style=invis];
+  h_left [pos="35,918!"]; h_right [pos="1164,918!"];
+  u_top [pos="258,992!"]; u_bottom [pos="258,89!"];
+  r_top [pos="829,992!"]; r_bottom [pos="829,89!"];
+  footer_left [pos="35,86!"]; footer_right [pos="1164,86!"];
+  confirm_down [pos="144,702!"]; scope_join [pos="547,702!"];
+  split_turn [pos="733,622!"];
+  review_down [pos="1004,231!"]; review_left [pos="656,231!"];
+  retry_right [pos="733,130!"]; retry_peer [pos="1166,130!"];
+  retry_up [pos="1166,306!"];
+
+  h_left -> h_right [arrowhead=none, color="#d5dde7"];
+  u_top -> u_bottom [arrowhead=none, color="#e0e6ee"];
+  r_top -> r_bottom [arrowhead=none, color="#e0e6ee"];
+  footer_left -> footer_right [arrowhead=none, color="#d5dde7"];
+
+  request:e -> intake:w;
+  intake:s -> permission:n;
+  permission:w -> confirm:e [style=dashed, color="#ba8940"];
+  confirm:s -> confirm_down -> scope_join [arrowhead=none, style=dashed, color="#ba8940"];
+  permission:s -> scope_join [arrowhead=none];
+  scope_join -> split:n;
+  split:s -> integrate:n;
+  split:e -> split_turn [arrowhead=none];
+  split_turn -> handoff:n;
+  handoff:e -> receive:w [style=dashed, color="#5980ae"];
+  receive:s -> recursive:n;
+  recursive:w -> integrate:e [style=dashed, color="#5980ae"];
+  integrate:s -> review:n;
+  review:e -> peer_review:w [style=dashed, color="#5980ae"];
+  peer_review:s -> review_down -> review_left [arrowhead=none, style=dashed, color="#5980ae"];
+  review_left -> quality:ne [style=dashed, color="#5980ae"];
+  quality:w -> delivery:e [color="#509171"];
+  quality:e -> fix:w [color="#b3695e"];
+  fix:s -> retry_right -> retry_peer -> retry_up [arrowhead=none, style=dashed, color="#b3695e"];
+  retry_up -> peer_review:e [style=dashed, color="#b3695e"];
+}

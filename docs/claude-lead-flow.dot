@@ -1,0 +1,105 @@
+// Graphviz: dot -Knop2 -Tpng -Gdpi=144 claude-lead-flow.dot
+digraph ClaudeLead {
+  graph [bgcolor=white, pad=.24, splines=line, outputorder=edgesfirst];
+  node [shape=box, style="rounded,filled", fixedsize=true, width=3.30, height=.80,
+        fontname="Hiragino Sans GB", fontsize=16, fontcolor="#223245",
+        fillcolor="#f7f9fc", color="#c2cbd6", penwidth=1.2];
+  edge [color="#77899d", penwidth=1.25, arrowsize=.72];
+
+  title [shape=plaintext, style="", pos="574,1038!", width=12, height=.55,
+         fontsize=29, label=<<B>Claude Code 主控流程</B>>];
+  subtitle [shape=plaintext, style="", pos="574,997!", width=13, height=.28,
+            fontsize=14, fontcolor="#536579", label="同一主控可以并行派多个独立任务，按任务 ID 向直接上游回报"];
+
+  node [shape=plaintext, style="", width=2.5, height=.4, fontsize=19];
+  user_lane [pos="104,946!", label=<<B>用户</B>>];
+  lead_lane [pos="389,946!", label=<<B>Claude（主控）</B>>];
+  gemini_lane [pos="701,946!", label=<<B>Gemini 会话</B>>];
+  codex_lane [pos="1001,946!", label=<<B>Codex 会话</B>>];
+
+  node [shape=box, style="rounded,filled", width=3.30, height=.80, fontsize=16];
+  request [pos="104,868!", width=2.17, fillcolor="#eaf3ff", color="#5980ae", label="提出业务需求"];
+  intake [pos="389,868!", width=3.72, label=<核对目标与现状<BR/><FONT POINT-SIZE="12" COLOR="#536579">查代码、数据、真实入口与授权</FONT>>];
+  draft [pos="389,758!", width=3.72, label="Claude 独立拟案"];
+  gemini_draft [pos="701,758!", fillcolor="#eaf3ff", color="#5980ae", label=<独立提出交互方案<BR/><FONT POINT-SIZE="12" COLOR="#426084">需要时开多个会话核对不同问题</FONT>>];
+  codex_draft [pos="1001,758!", fillcolor="#eaf3ff", color="#5980ae", label=<独立核对契约或拟案<BR/><FONT POINT-SIZE="12" COLOR="#426084">查实现约束和可验证的证据</FONT>>];
+  compare [pos="389,646!", width=3.72, label=<逐条比较，说明取舍<BR/><FONT POINT-SIZE="12" COLOR="#536579">汇总建议与依据，明确关键决策</FONT>>];
+  decide [pos="104,543!", width=2.17, fillcolor="#eaf3ff", color="#5980ae", label=<决定关键取舍<BR/><FONT POINT-SIZE="12" COLOR="#426084">需要时由用户拍板</FONT>>];
+  design [pos="389,543!", width=3.72, label=<形成设计稿并改稿<BR/><FONT POINT-SIZE="12" COLOR="#536579">核对独立意见后调整方案</FONT>>];
+  gemini_review [pos="701,543!", fillcolor="#eaf3ff", color="#5980ae", label="独立审查交互与文案"];
+  assign [pos="389,428!", width=3.72, label=<定接口、分工与验收条件<BR/><FONT POINT-SIZE="12" COLOR="#536579">每项派单划清可写范围</FONT>>];
+  gemini_work [pos="701,428!", fillcolor="#eaf3ff", color="#5980ae", label=<可独立承接交互或文案<BR/><FONT POINT-SIZE="12" COLOR="#426084">按项目分工执行与验证</FONT>>];
+  codex_work [pos="1001,428!", fillcolor="#eaf3ff", color="#5980ae", label=<可独立实现后端与测试<BR/><FONT POINT-SIZE="12" COLOR="#426084">按约定接口交付产物与证据</FONT>>];
+  integrate [pos="389,309!", width=3.72, label=<核对差异、集成并实测<BR/><FONT POINT-SIZE="12" COLOR="#536579">逐项收回执，亲自验证真实入口</FONT>>];
+  review [pos="1001,209!", fillcolor="#eaf3ff", color="#5980ae", label=<另一会话独立复核<BR/><FONT POINT-SIZE="12" COLOR="#426084">复核未参与的改动及验证证据</FONT>>];
+  passed [pos="389,209!", shape=diamond, width=2.35, height=.79, style=filled,
+          fillcolor="#fff5e1", color="#ba8940", label="复核通过？"];
+  fix [pos="701,125!", width=2.84, height=.71, fillcolor="#fff0ed", color="#c47b6f",
+       label=<责任会话修正<BR/><FONT POINT-SIZE="12" COLOR="#784641">Claude 复验</FONT>>];
+  delivery [pos="104,125!", width=2.17, fillcolor="#e8f7ee", color="#509171",
+            label=<收到验收结果<BR/><FONT POINT-SIZE="12" COLOR="#35654f">结果、证据和剩余限制</FONT>>];
+
+  node [shape=plaintext, style="", height=.23, width=2.0, fontsize=12, fontcolor="#4c6077"];
+  tag_explore [pos="534,831!", label="需要时并行拟案"];
+  tag_proposal [pos="612,696!", label="报告各自方案和证据"];
+  tag_approved [pos="235,587!", label="明确取舍后继续"];
+  tag_send [pos="543,483!", width=1.45, label="按范围派单"];
+  tag_return [pos="720,367!", label="按任务 ID 回执"];
+  tag_independent [pos="691,318!", width=2.4, label="提交需求、差异和实测结果"];
+  tag_quality [pos="787,223!", width=1.2, label="复核意见"];
+  tag_pass [pos="249,145!", width=1.5, label="通过后交付"];
+  tag_fix [pos="503,146!", width=.75, label="需修正"];
+  footer [pos="574,41!", width=13, height=.30, fontsize=13,
+          label="普通改动同样经过核对、验证与复核。合并、发布和线上核验按项目规则及本轮授权推进。"];
+
+  node [shape=point, width=0, height=0, label="", style=invis];
+  left_top [pos="25,908!"]; right_top [pos="1128,908!"];
+  u_top [pos="201,972!"]; u_bottom [pos="201,81!"];
+  g_top [pos="553,972!"]; g_bottom [pos="553,81!"];
+  c_top [pos="851,972!"]; c_bottom [pos="851,81!"];
+  left_bottom [pos="25,72!"]; right_bottom [pos="1128,72!"];
+  f1 [pos="389,813!"]; f2 [pos="701,813!"]; f3 [pos="1001,813!"];
+  r2 [pos="701,670!"]; r3 [pos="1001,670!"];
+  decide_turn [pos="104,646!"];
+  d1 [pos="530,428!"]; d2 [pos="530,464!"]; d3 [pos="1001,464!"];
+  w2 [pos="701,347!"]; w3 [pos="1001,347!"];
+  w1 [pos="389,347!"]; i2 [pos="1001,309!"];
+  q [pos="389,125!"]; fix_top [pos="701,270!"]; retry [pos="389,270!"];
+
+  left_top -> right_top [arrowhead=none, color="#d5dde7"];
+  u_top -> u_bottom [arrowhead=none, color="#e0e6ee"];
+  g_top -> g_bottom [arrowhead=none, color="#e0e6ee"];
+  c_top -> c_bottom [arrowhead=none, color="#e0e6ee"];
+  left_bottom -> right_bottom [arrowhead=none, color="#d5dde7"];
+  request:e -> intake:w;
+  intake:s -> draft:n;
+  f1 -> f2 -> f3 [arrowhead=none, style=dashed, color="#5980ae"];
+  f2 -> gemini_draft:n [style=dashed, color="#5980ae"];
+  f3 -> codex_draft:n [style=dashed, color="#5980ae"];
+  draft:s -> compare:n;
+  gemini_draft:s -> r2 [arrowhead=none, style=dashed, color="#5980ae"];
+  codex_draft:s -> r3 -> r2 [arrowhead=none, style=dashed, color="#5980ae"];
+  r2 -> compare:ne [style=dashed, color="#5980ae"];
+  compare:w -> decide_turn [arrowhead=none, style=dashed, color="#5980ae"];
+  decide_turn -> decide:n [style=dashed, color="#5980ae"];
+  decide:e -> design:w [style=dashed, color="#5980ae"];
+  compare:s -> design:n;
+  design:ne -> gemini_review:nw [style=dashed, color="#5980ae"];
+  gemini_review:sw -> design:se [style=dashed, color="#5980ae"];
+  design:s -> assign:n;
+  assign:e -> gemini_work:w [style=dashed, color="#5980ae"];
+  assign:e -> d1 -> d2 -> d3 [arrowhead=none, style=dashed, color="#5980ae"];
+  d3 -> codex_work:n [style=dashed, color="#5980ae"];
+  assign:s -> w1 [arrowhead=none];
+  gemini_work:s -> w2 -> w1 [arrowhead=none, style=dashed, color="#5980ae"];
+  codex_work:s -> w3 -> w2 [arrowhead=none, style=dashed, color="#5980ae"];
+  w1 -> integrate:n;
+  integrate:e -> i2 [arrowhead=none, style=dashed, color="#5980ae"];
+  i2 -> review:n [style=dashed, color="#5980ae"];
+  review:w -> passed:e [style=dashed, color="#5980ae"];
+  passed:s -> q [arrowhead=none];
+  q -> delivery:e [color="#509171"];
+  q -> fix:w [color="#b3695e"];
+  fix:n -> fix_top -> retry [arrowhead=none, style=dashed, color="#b3695e"];
+  retry -> integrate:s [style=dashed, color="#b3695e"];
+}
